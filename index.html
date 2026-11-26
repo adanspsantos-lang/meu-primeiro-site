@@ -158,8 +158,8 @@ async function home(){
   <form class="search" onsubmit="event.preventDefault();location.hash='#/busca/'+encodeURIComponent(this.q.value.trim())"><input name="q" type="search" placeholder="Buscar: agenda, promoção, café…" aria-label="Buscar figurinha"></form>
   <div class="special">
     <a class="feat" href="#/capas"><div class="ic">✦</div><div><b>300 capas de destaque</b><span>60 temas em 5 cores</span></div></a>
-    ${ok?`<a class="feat" href="#/datas"><div class="ic">🗓</div><div><b>Datas Comemorativas 2027</b><span>Exclusivo do Clube · o ano inteiro</span></div></a>`
-       :`<a class="feat lock" href="https://pay.kiwify.com.br/3lKCFX5" target="_blank" rel="noopener"><div class="ic">🔒</div><div><b>Datas Comemorativas 2027</b><span>Exclusivo do Clube · toque para assinar por R$ 19,90/mês</span></div></a>`}
+    ${ok?`<a class="feat" href="#/datas"><div class="ic">🗓</div><div><b>Datas Comemorativas 2027</b><span>Exclusivo do Completo · o ano inteiro</span></div></a>`
+       :`<a class="feat lock" href="https://pay.kiwify.com.br/1Jn3tpN" target="_blank" rel="noopener"><div class="ic">🔒</div><div><b>Datas Comemorativas 2027</b><span>Exclusivo do Completo · toque para garantir por R$ 47,90</span></div></a>`}
   </div>
   <p class="sec">Categorias</p>
   <div class="grid">${M.cats.map(c=>tile(`#/c/${c.id}`,c.cover,c.nome,`${c.subs.length} tópicos · ${c.subs.reduce((b,s)=>b+count(s),0)} figurinhas`)).join("")}</div>
@@ -200,7 +200,7 @@ function sub(cid,sid,cor){
   stickerView(crumbs([[c.nome,`#/c/${c.id}`],[s.nome]]),s.nome,s.cores,`#/c/${c.id}/${s.id}`,cor)
 }
 async function datas(mid,cor){
-  if(!await loadClube()){app.innerHTML=crumbs([["Datas 2027"]])+`<div class="help"><h3>🔒 Exclusivo do Clube StoryKit</h3><p>O Pack Datas Comemorativas 2027 faz parte do plano Clube StoryKit.</p><a class="btn pri" style="margin-top:12px" href="https://pay.kiwify.com.br/3lKCFX5" target="_blank" rel="noopener">Assinar o Clube por R$ 19,90/mês</a><a class="btn" style="margin-top:10px" href="#/senha">Já assinei: digitar senha</a></div>`;return}
+  if(!await loadClube()){app.innerHTML=crumbs([["Datas 2027"]])+`<div class="help"><h3>🔒 Exclusivo do plano Completo</h3><p>O Pack Datas Comemorativas 2027 faz parte do plano Completo, com pagamento único.</p><a class="btn pri" style="margin-top:12px" href="https://pay.kiwify.com.br/1Jn3tpN" target="_blank" rel="noopener">Quero o Completo por R$ 47,90</a><a class="btn" style="margin-top:10px" href="#/senha">Já comprei: digitar senha</a></div>`;return}
   if(!mid){app.innerHTML=crumbs([["Datas 2027"]])+`<h1>Datas Comemorativas 2027</h1><p class="sub">Escolha o mês</p><div class="grid">${C.meses.map(m=>tile(`#/datas/${m.id}`,m.cover,m.nome,`${count(m)} figurinhas`)).join("")}</div>`;return}
   const m=C.meses.find(x=>x.id===mid);if(!m)return datas();
   stickerView(crumbs([["Datas 2027","#/datas"],[m.nome]]),m.nome+" · 2027",m.cores,`#/datas/${m.id}`,cor)

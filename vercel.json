@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/escolha", "destination": "/links" },
+    { "source": "/bio", "destination": "/links" }
+  ]
+}

@@ -1,30 +1,90 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StoryKit · Links</title><meta name="theme-color" content="#f8f0f6">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StoryKit · Escolha o seu pacote</title>
+<meta name="description" content="Figurinhas e templates de stories para profissionais da beleza e para barbearias.">
+<meta name="theme-color" content="#fbf4f8">
+<meta property="og:title" content="StoryKit · Escolha o seu pacote">
+<meta property="og:image" content="img/v3/tpl-t01.webp">
 <style>
-@font-face{font-family:Corm;src:url(fonts/cormorant.woff) format("woff");font-weight:300 700}
-@font-face{font-family:Mont;src:url(fonts/montserrat.woff) format("woff");font-weight:100 900}
-@font-face{font-family:Allura;src:url(fonts/allura.woff) format("woff")}
-*{box-sizing:border-box;margin:0}body{min-height:100vh;background:linear-gradient(170deg,#fbf3f8,#efe3f3);font:400 16px/1.5 Mont,system-ui,sans-serif;color:#2b1f26;display:flex;justify-content:center;padding:40px 18px}
-main{width:100%;max-width:460px;text-align:center}
-.av{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;background:#2b1f26;color:#fff;display:grid;place-items:center;font:italic 600 34px Corm,serif}
-h1{font:italic 600 38px/1 Corm,serif;color:#c9607f}h1 em{font-family:Allura;font-style:normal;font-weight:400}
-p.s{color:#76666f;margin:8px 0 26px}
-a.l{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid #eadde6;border-radius:18px;padding:12px;margin-bottom:12px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(120,60,100,.08);min-height:64px}
-a.l img{width:62px;height:62px;border-radius:12px;object-fit:cover;flex:none}
-a.l b{display:block;font-size:16px}a.l span{font-size:14px;color:#76666f}
-a.l.dark{background:#1e1a1d;color:#f3ede6;border-color:#1e1a1d}a.l.dark span{color:#b5aba3}
-a.l.hot{background:linear-gradient(135deg,#ee7d62,#dc5d4a);color:#fff;border:0}a.l.hot span{color:#ffe7e0}
-footer{margin-top:22px;font-size:13px;color:#76666f}footer a{color:#2b1f26}
-</style></head><body><main>
-<div class="av" aria-hidden="true">SK</div>
-<h1>StoryKit <em>Pro</em></h1>
-<p class="s">Figurinhas e templates para stories profissionais</p>
-<a class="l hot" href="index.html"><img src="img/plano-completo.webp" alt=""><div><b>StoryKit Beleza</b><span>+15 mil figurinhas, templates e elementos · a partir de R$ 24,90</span></div></a>
-<a class="l dark" href="barbeiro.html"><img src="img/galeria-barbeiro-1.webp" alt=""><div><b>StoryKit Barbeiro</b><span>Figurinhas e templates de barbearia · R$ 24,90</span></div></a>
-<a class="l" href="https://pay.kiwify.com.br/SA8855c"><img src="img/plano-essencial.webp" alt=""><div><b>Comprar Essencial</b><span>R$ 24,90 · pagamento único</span></div></a>
-<a class="l dark" href="https://pay.kiwify.com.br/ckz3guE"><img src="img/hero-barbeiro.webp" alt=""><div><b>Comprar StoryKit Barbeiro</b><span>R$ 24,90 · pagamento único</span></div></a>
-<a class="l" href="https://pay.kiwify.com.br/1Jn3tpN"><img src="img/templates-beleza.webp" alt=""><div><b>Comprar Completo</b><span>R$ 47,90 · com Pack Datas 2027</span></div></a>
-<a class="l" href="https://storykit-figurinhas.vercel.app"><img src="img/elementos-beleza.webp" alt=""><div><b>Já comprei: acessar figurinhas</b><span>Entre com a senha que você recebeu</span></div></a>
-<footer><a href="termos.html">Termos</a> · <a href="privacidade.html">Privacidade</a></footer>
-</main></body></html>
+html,body{background:#fbf4f8}
+@font-face{font-family:Corm;src:url(fonts/cormorant.woff) format("woff");font-weight:300 700;font-display:swap}
+@font-face{font-family:Mont;src:url(fonts/montserrat.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:Bebas;src:url(fonts/bebas.woff) format("woff");font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.5 Mont,system-ui,-apple-system,sans-serif;min-height:100svh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+header{text-align:center;padding:30px 20px 18px;background:#fbf4f8;color:#2a1d25}
+header .logo{font:italic 500 34px/1 Corm,Georgia,serif}
+header p{font:700 11px/1 Mont;letter-spacing:.3em;text-transform:uppercase;color:#9a8a93;margin-top:12px}
+.opt{flex:1;display:flex;align-items:center;justify-content:center;padding:30px 22px;position:relative;overflow:hidden}
+.opt .in{display:flex;align-items:center;gap:22px;max-width:520px;width:100%}
+.ph{flex:none;width:118px;aspect-ratio:9/16;border-radius:20px;padding:4px;background:linear-gradient(160deg,#3a3035,#151012 40%,#2c2428);box-shadow:0 16px 40px rgba(0,0,0,.3);transform:rotate(-5deg);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.opt:hover .ph{transform:rotate(0) scale(1.04)}
+.tx{flex:1}
+.tag{display:inline-block;font:700 10.5px/1 Mont;letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px}
+.tx h2{font-weight:400;line-height:1;margin-bottom:8px}
+.tx p{font-size:14.5px;margin-bottom:16px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:12px 20px;border-radius:999px;font:800 12.5px/1 Mont;letter-spacing:.1em;text-transform:uppercase}
+.go svg{width:16px;height:16px}
+.bel{background:radial-gradient(500px 300px at 90% 10%,#f6d3e2,transparent 70%),radial-gradient(500px 300px at 0% 100%,#ece0f7,transparent 70%),#fbf4f8;color:#2a1d25}
+.bel .tag{color:#c95b7e}
+.bel h2{font:400 clamp(34px,8vw,46px)/1 Corm,Georgia,serif}.bel h2 i{color:#c95b7e}
+.bel p{color:#6f5f68}
+.bel .go{background:linear-gradient(135deg,#e98aa6,#c95b7e);color:#fff;box-shadow:0 10px 26px rgba(201,91,126,.35)}
+.bar{background:#0a0a0a;color:#f5f4f1}
+.bar .tag{color:#a7a6a2}
+.bar h2{font:400 clamp(40px,9.5vw,56px)/.95 Bebas,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.bar h2 i{font:italic 400 .8em Corm,Georgia,serif;text-transform:none}
+.bar p{color:#a7a6a2}
+.bar .go{background:#f5f4f1;color:#0a0a0a}
+.bar .ph{transform:rotate(5deg)}
+footer{background:#0a0a0a;color:#6d6c69;text-align:center;font-size:13px;padding:18px 20px calc(22px + env(safe-area-inset-bottom));border-top:1px solid #262626}
+footer a{color:#d8d6d1;font-weight:600}
+footer nav{margin-top:8px;font-size:12px}footer nav a{color:#6d6c69;font-weight:400;margin:0 8px}
+@media(min-width:900px){
+  body{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto}
+  header,footer{grid-column:1/-1}
+  .opt .in{flex-direction:column;text-align:center}
+  .ph{width:200px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="logo">StoryKit</div><p>Escolha o seu pacote</p></header>
+
+<a class="opt bel" href="index.html">
+  <div class="in">
+    <div class="ph"><img src="img/v3/tpl-t17.webp" width="720" height="1280" alt="Story pronto de cílios"></div>
+    <div class="tx">
+      <span class="tag">Profissionais da beleza</span>
+      <h2>StoryKit <i>Beleza</i></h2>
+      <p>Lash, sobrancelha, unhas, cabelo, estética e maquiagem. +15 mil figurinhas e 50 templates.</p>
+      <span class="go">Quero ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </div>
+</a>
+
+<a class="opt bar" href="barbeiro.html">
+  <div class="in">
+    <div class="ph"><img src="img/v3b/tpl-t16.webp" width="720" height="1280" alt="Story pronto de barbearia"></div>
+    <div class="tx">
+      <span class="tag">Barbeiros e barbearias</span>
+      <h2>StoryKit <i>Barbeiro</i></h2>
+      <p>Corte, barba, degradê e agenda. Figurinhas em branco, preto e dourado e 50 templates.</p>
+      <span class="go">Quero ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </div>
+</a>
+
+<footer>
+  Já comprou? <a href="https://storykit-figurinhas.vercel.app">Acessar minhas figurinhas</a>
+  <nav><a href="termos.html">Termos</a><a href="privacidade.html">Privacidade</a></nav>
+</footer>
+</body>
+</html>

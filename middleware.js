@@ -8,6 +8,7 @@ const PRODUTOS = {
   calendario: "SENHA_CALENDARIO",
   fundos: "SENHA_FUNDOS",
   promover: "SENHA_PROMOVER",
+  barbeiro: "SENHA_BARBEIRO",
 };
 const enc = new TextEncoder();
 async function sha(s) {
@@ -60,7 +61,11 @@ export default async function middleware(req) {
   }
   const p = url.pathname;
   let ok = true;
-  if (p.startsWith("/d/clube/")) ok = tem.has("clube");
+  const beleza = tem.has("essencial") || tem.has("clube");
+  if (p.startsWith("/d/fonts/")) ok = true;
+  else if (p.startsWith("/d/b/") || p.startsWith("/d/t/barbeiro/") || p.startsWith("/d/e/barbeiro/")) ok = tem.has("barbeiro");
+  else if (p.startsWith("/d/t/beleza/") || p.startsWith("/d/e/beleza/")) ok = beleza;
+  else if (p.startsWith("/d/clube/")) ok = tem.has("clube");
   else if (p.startsWith("/d/x/cover/")) ok = true;
   else if (p.startsWith("/d/x/")) ok = tem.has(p.split("/")[3]);
   else if (p.startsWith("/d/")) ok = tem.has("essencial") || tem.has("clube");

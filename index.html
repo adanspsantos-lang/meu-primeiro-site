@@ -83,6 +83,29 @@ h1{font:700 clamp(26px,6vw,36px)/1.15 Georgia,serif;margin:6px 0 4px}
 .help ol{padding-left:20px}.help li{margin:6px 0}
 .tip{display:block;background:var(--rose2);border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 14px}
 .more{display:block;margin:16px auto 0;padding:12px 20px}
+.feat.new{background:linear-gradient(135deg,#3a2a31,#5b3a48)}
+.feat.barb{background:linear-gradient(135deg,#1b1b1d,#3a3632)}
+.feat.barb .ic{background:linear-gradient(135deg,#e8c983,#9c7433)}
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:700px){.tpls{grid-template-columns:repeat(5,1fr)}}
+.tpl{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#ddd;position:relative}
+.tpl img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.tpl span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 7px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.els{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:700px){.els{grid-template-columns:repeat(5,1fr)}}
+.el{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:#8a7c80 center/contain no-repeat;border:1px solid var(--line);padding:8px}
+.el img{max-width:100%;max-height:100%}
+.ed{display:grid;gap:14px}
+@media(min-width:800px){.ed{grid-template-columns:minmax(0,420px) 1fr;align-items:start}}
+.cvw{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#222;touch-action:none;max-width:420px;margin:0 auto;width:100%}
+.cvw canvas{width:100%;display:block}
+.edp{display:grid;gap:10px}
+.edp label{font-size:13px;font-weight:700;color:var(--mut)}
+.edp input[type=text]{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.slots button.on{background:var(--ink);color:#fff}
+.zoom{display:flex;align-items:center;gap:10px}.zoom input{flex:1}
 </style>
 </head>
 <body>
@@ -114,7 +137,9 @@ h1{font:700 clamp(26px,6vw,36px)/1.15 Georgia,serif;margin:6px 0 4px}
 const CORES=[["branco","Branco","#fff"],["preto","Preto","#1a1a1a"],["nude","Nude","#d9b9a3"],["rosa","Rosa","#e58fa9"],["dourado","Dourado","#c9a050"]];
 const LIGHT_DEFAULT={preto:true,rosa:true};
 const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-let M=null,C=null,clubeOk=null,ACC=new Set(),F=null;
+let M=null,C=null,clubeOk=null,ACC=new Set(),F=null,B=null;
+const BUY_BARBEIRO="https://pay.kiwify.com.br/BARBEIRO",BUY_BELEZA="https://pay.kiwify.com.br/SA8855c";
+const NICHO={beleza:{nome:"Beleza",ok:()=>BASE()},barbeiro:{nome:"Barbearia",ok:()=>ACC.has("barbeiro")}};
 const EXTRAS=[
  {id:"fundos",nome:"100 Fundos e Molduras",desc:"Fundos prontos para stories em 5 cores",tipo:"galeria",preco:"7,90",buy:"https://pay.kiwify.com.br/060OqXN"},
  {id:"roteiros",nome:"50 Roteiros de Stories que Vendem",desc:"Roteiros prontos para copiar e adaptar",tipo:"pdf",pdf:"d/x/roteiros/50-roteiros-de-stories.pdf",preco:"6,90",buy:"https://pay.kiwify.com.br/aeysUZ7"},
@@ -129,6 +154,7 @@ async function load(){
   if(a.status===401){location.href="/login.html";return}
   ACC=new Set((await a.json()).produtos);
   if(BASE()){const r=await fetch("d/manifest.json",{credentials:"same-origin"});M=await r.json()}else M={cats:[],capas:{}};
+  if(ACC.has("barbeiro")){try{B=await fetch("d/b/manifest.json",{credentials:"same-origin"}).then(r=>r.json())}catch(e){B=null}}
   const q=new URLSearchParams(location.search);
   if(q.get("ok")){const e=EXTRAS.find(x=>x.id===q.get("ok"));setTimeout(()=>toast((e?e.nome:"Acesso")+" liberado ✨"),300)}
   if(q.get("ok")||q.get("erro"))history.replaceState(null,"",location.pathname+location.hash);
@@ -150,20 +176,143 @@ function extrasHTML(){
     :`<div class="tile locked"><img loading="lazy" src="d/x/cover/${e.id}.webp" alt=""><div class="t"><b>🔒 ${esc(e.nome)}</b><span>${esc(e.desc)}</span>
       <a class="buy" href="${e.buy}" target="_blank" rel="noopener">Comprar · R$ ${e.preco}</a><a class="have" href="#/senha">Já comprei · senha</a></div></div>`).join("")}</div>`
 }
+function packsHTML(){
+  const bb=ACC.has("barbeiro"),bl=BASE();
+  return `<p class="sec">Pacotes por profissão</p><div class="special">
+  ${bl?"":`<a class="feat new lock" href="${BUY_BELEZA}" target="_blank" rel="noopener"><div class="ic">🔒</div><div><b>StoryKit Beleza</b><span>15 mil figurinhas + 50 templates · toque para liberar</span></div></a>`}
+  ${bb?`<a class="feat barb" href="#/barbeiro"><div class="ic">💈</div><div><b>StoryKit Barbeiro</b><span>Figurinhas, 50 templates e elementos de barbearia</span></div></a>`
+      :`<a class="feat barb lock" href="${BUY_BARBEIRO}" target="_blank" rel="noopener"><div class="ic">🔒</div><div><b>StoryKit Barbeiro</b><span>Pacote só de barbearia · toque para liberar por R$ 24,90</span></div></a>`}</div>`
+}
 async function home(){
-  if(!BASE()){app.innerHTML=`<h1>Seus pacotes</h1><p class="sub">Toque no pacote para abrir.</p>${extrasHTML()}<a class="btn more" href="#/senha">Tenho outra senha</a>`;return}
+  if(!BASE()&&ACC.has("barbeiro"))return barbeiro();
+  if(!BASE()){app.innerHTML=`<h1>Seus pacotes</h1><p class="sub">Toque no pacote para abrir.</p>${packsHTML()}${extrasHTML()}<a class="btn more" href="#/senha">Tenho outra senha</a>`;return}
   const total=M.cats.reduce((a,c)=>a+c.subs.reduce((b,s)=>b+count(s),0),0);
   const ok=await loadClube();
   app.innerHTML=`<h1>Suas figurinhas</h1><p class="sub">${total.toLocaleString("pt-BR")} figurinhas em ${M.cats.length} categorias. Escolha, toque e use no seu story.</p>
   <form class="search" onsubmit="event.preventDefault();location.hash='#/busca/'+encodeURIComponent(this.q.value.trim())"><input name="q" type="search" placeholder="Buscar: agenda, promoção, café…" aria-label="Buscar figurinha"></form>
   <div class="special">
+    <a class="feat new" href="#/t/beleza"><div class="ic">📲</div><div><b>50 Templates prontos ✦ Novo</b><span>Coloque sua foto, edite e baixe o story pronto</span></div></a>
+    <a class="feat new" href="#/e/beleza"><div class="ic">◐</div><div><b>Sombras & Elementos ✦ Novo</b><span>50 sombras, molduras, botões e detalhes</span></div></a>
     <a class="feat" href="#/capas"><div class="ic">✦</div><div><b>300 capas de destaque</b><span>60 temas em 5 cores</span></div></a>
     ${ok?`<a class="feat" href="#/datas"><div class="ic">🗓</div><div><b>Datas Comemorativas 2027</b><span>Exclusivo do Completo · o ano inteiro</span></div></a>`
        :`<a class="feat lock" href="https://pay.kiwify.com.br/1Jn3tpN" target="_blank" rel="noopener"><div class="ic">🔒</div><div><b>Datas Comemorativas 2027</b><span>Exclusivo do Completo · toque para garantir por R$ 47,90</span></div></a>`}
   </div>
   <p class="sec">Categorias</p>
   <div class="grid">${M.cats.map(c=>tile(`#/c/${c.id}`,c.cover,c.nome,`${c.subs.length} tópicos · ${c.subs.reduce((b,s)=>b+count(s),0)} figurinhas`)).join("")}</div>
-  ${extrasHTML()}<a class="btn more" href="#/senha">Comprou outro pacote? Adicionar senha</a>`
+  ${packsHTML()}${extrasHTML()}<a class="btn more" href="#/senha">Comprou outro pacote? Adicionar senha</a>`
+}
+function barbeiro(){
+  if(!ACC.has("barbeiro")||!B){app.innerHTML=crumbs([["Barbeiro"]])+`<div class="help"><h3>🔒 StoryKit Barbeiro</h3><p>Figurinhas de barbearia, 50 templates prontos e 50 sombras e elementos, com pagamento único.</p><a class="btn pri" style="margin-top:12px" href="${BUY_BARBEIRO}" target="_blank" rel="noopener">Quero o Barbeiro por R$ 24,90</a><a class="btn" style="margin-top:10px" href="#/senha">Já comprei: digitar senha</a></div>`;return}
+  const subs=B.cats[0].subs,total=subs.reduce((b,s)=>b+count(s),0);
+  app.innerHTML=(BASE()?crumbs([["Barbeiro"]]):"")+`<h1>StoryKit Barbeiro 💈</h1><p class="sub">${total.toLocaleString("pt-BR")} figurinhas de barbearia, templates prontos e elementos.</p>
+  <div class="special">
+    <a class="feat barb" href="#/t/barbeiro"><div class="ic">📲</div><div><b>50 Templates prontos</b><span>Coloque sua foto, edite e baixe o story pronto</span></div></a>
+    <a class="feat barb" href="#/e/barbeiro"><div class="ic">◐</div><div><b>Sombras & Elementos</b><span>50 sombras, molduras, botões e detalhes</span></div></a>
+  </div>
+  <p class="sec">Figurinhas de barbearia</p>
+  <div class="grid">${subs.map(s=>tile(`#/b/${s.id}`,s.cover,s.nome,`${count(s)} figurinhas`)).join("")}</div>
+  ${BASE()?"":packsHTML()+extrasHTML()}<a class="btn more" href="#/senha">Comprou outro pacote? Adicionar senha</a>`
+}
+function bsub(sid,cor){
+  if(!B)return barbeiro();const s=B.cats[0].subs.find(x=>x.id===sid);if(!s)return barbeiro();
+  stickerView(crumbs([["Barbeiro","#/barbeiro"],[s.nome]]),s.nome,s.cores,`#/b/${s.id}`,cor)
+}
+/* ---------- sombras & elementos ---------- */
+const EL={};
+async function elementos(n,light){
+  if(!NICHO[n]||!NICHO[n].ok())return n==="barbeiro"?barbeiro():home();
+  const d=EL[n]||(EL[n]=await fetch(`d/e/${n}/manifest.json`,{credentials:"same-origin"}).then(r=>r.json()));
+  const lt=light==="claro";
+  app.innerHTML=crumbs([[NICHO[n].nome,n==="barbeiro"?"#/barbeiro":"#/"],["Sombras & Elementos"]])+`<h1>Sombras & Elementos</h1><p class="sub">${d.items.length} itens · toque para copiar ou salvar</p>
+  <div class="tools"><a class="chip" href="#/e/${n}" aria-pressed="${!lt}">☾ Fundo escuro</a><a class="chip" href="#/e/${n}/claro" aria-pressed="${lt}">☀︎ Fundo claro</a></div>
+  <div class="tip">💡 Coloque a <b>sombra</b> ou a <b>moldura</b> no story e, depois, a sua foto por cima ou por baixo. Os degradês deixam o texto mais legível em cima da foto.</div>
+  <div class="els" id="els"></div>`;
+  const box=document.getElementById("els");
+  d.items.forEach(([lbl,src,th])=>{const b=document.createElement("button");b.className="el";b.style.background=lt?"#fff":"#7d7074";b.setAttribute("aria-label",lbl);
+    b.innerHTML=`<img loading="lazy" src="${th}" alt="">`;b.onclick=()=>openFile(lbl,src,lt);box.appendChild(b)})
+}
+async function openFile(lbl,src,light){
+  showSheet(lbl,light,false);
+  const blobP=fetch(src,{credentials:"same-origin"}).then(r=>r.blob());cur={blobP,name:"storykit-"+lbl.replace(/\s+/g,"-")+".png",type:"image/png"};
+  const b=await blobP;if(!cur||cur.blobP!==blobP)return;cur.blob=b;cur.url=URL.createObjectURL(b);
+  pv.innerHTML=`<img src="${cur.url}" alt="${esc(lbl)}">`;const a=document.getElementById("bDown");a.href=cur.url;a.download=cur.name
+}
+/* ---------- templates + editor ---------- */
+const TP={};
+async function tman(n){return TP[n]||(TP[n]=await fetch(`d/t/${n}/manifest.json`,{credentials:"same-origin"}).then(r=>r.json()))}
+async function templates(n,id){
+  if(!NICHO[n]||!NICHO[n].ok())return n==="barbeiro"?barbeiro():home();
+  const d=await tman(n);
+  if(id)return editor(n,d.templates.find(t=>t.id===id));
+  const cats=[...new Set(d.templates.map(t=>t.cat))];
+  app.innerHTML=crumbs([[NICHO[n].nome,n==="barbeiro"?"#/barbeiro":"#/"],["Templates prontos"]])+`<h1>Templates prontos</h1>
+  <p class="sub">${d.templates.length} stories prontos. Toque em um, coloque suas fotos, edite os textos e baixe.</p>
+  ${cats.map(c=>`<p class="sec">${esc(c)}</p><div class="tpls">${d.templates.filter(t=>t.cat===c).map(t=>`<a class="tpl" href="#/t/${n}/${t.id}"><img loading="lazy" src="d/t/${n}/${t.id}/preview.jpg" alt=""><span>${esc(t.nome)}</span></a>`).join("")}</div>`).join("")}`
+}
+let FONTS_OK=null;
+function loadFonts(){
+  if(FONTS_OK)return FONTS_OK;
+  const L=[["Montserrat","d/fonts/Montserrat-var.ttf","100 900"],["Cormorant Garamond","d/fonts/CormorantGaramond-var.ttf","300 700"],["Oswald","d/fonts/Oswald-var.ttf","200 700"],["Bebas Neue","d/fonts/BebasNeue-Regular.ttf","400"]];
+  return FONTS_OK=Promise.all(L.map(([f,u,w])=>new FontFace(f,`url(${u})`,{weight:w}).load().then(ff=>document.fonts.add(ff)).catch(()=>0)))
+}
+const ED={};
+async function editor(n,t){
+  if(!t)return templates(n);
+  const W=1080,H=1920,base=`d/t/${n}/${t.id}/`;
+  app.innerHTML=crumbs([[NICHO[n].nome,n==="barbeiro"?"#/barbeiro":"#/"],["Templates","#/t/"+n],[t.nome]])+`<h1>${esc(t.nome)}</h1>
+  <p class="sub">Toque no <b>+</b> (ou nos botões de foto) para escolher a sua foto. Arraste para ajustar e use o zoom.</p>
+  <div class="ed"><div class="cvw"><canvas id="cv" width="${W}" height="${H}" aria-label="Prévia do story"></canvas></div>
+  <div class="edp">
+    <label>Fotos</label><div class="slots" id="sl">${t.slots.map((s,i)=>`<button data-i="${i}">📷 ${esc(s.label||"Foto "+(i+1))}</button>`).join("")}</div>
+    <div class="zoom" id="zw" style="display:none"><span>🔍</span><input type="range" id="zm" min="1" max="4" step="0.01" value="1" aria-label="Zoom da foto"><button class="chip" id="tr">Trocar</button></div>
+    ${t.texts.length?`<label>Textos</label>`+t.texts.map((x,i)=>`<input type="text" data-t="${i}" value="${esc(x.default)}" aria-label="${esc(x.label)}" placeholder="${esc(x.label)}">`).join(""):""}
+    <button class="btn pri" id="dl">Baixar story pronto</button>
+    <p class="hint">O story é salvo em alta qualidade (1080×1920). Depois é só postar e colocar as figurinhas por cima.</p>
+  </div></div><input type="file" id="fi" accept="image/*" hidden>`;
+  const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),fi=document.getElementById("fi"),zm=document.getElementById("zm"),zw=document.getElementById("zw");
+  const st=ED[n+t.id]||(ED[n+t.id]={ph:{},tx:t.texts.map(x=>x.default)});let sel=null;
+  const [fundo,frente]=await Promise.all([img(base+"fundo.jpg"),img(base+"frente.png"),loadFonts()]);
+  function path(c,s){const r=(s.rot||0)*Math.PI/180,cx=s.x+s.w/2,cy=s.y+s.h/2;c.translate(cx,cy);c.rotate(-r);c.translate(-cx,-cy);c.beginPath();
+    if(s.shape==="circle")c.ellipse(cx,cy,s.w/2,s.h/2,0,0,7);
+    else if(s.shape==="arch"){c.moveTo(s.x,s.y+s.w/2);c.arc(cx,s.y+s.w/2,s.w/2,Math.PI,0);c.lineTo(s.x+s.w,s.y+s.h);c.lineTo(s.x,s.y+s.h);c.closePath()}
+    else if(s.shape==="full")c.rect(0,0,W,H);
+    else{const r2=s.r||0;c.roundRect?c.roundRect(s.x,s.y,s.w,s.h,r2):c.rect(s.x,s.y,s.w,s.h)}}
+  function box(s){return s.shape==="full"?{x:0,y:0,w:W,h:H}:s}
+  function draw(exp){
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.drawImage(fundo,0,0,W,H);
+    t.slots.forEach((s,i)=>{const p=st.ph[i];const b=box(s);ctx.save();path(ctx,s);ctx.clip();
+      if(p){const sc=Math.max(b.w/p.img.width,b.h/p.img.height)*p.z;const w=p.img.width*sc,h=p.img.height*sc;
+        ctx.drawImage(p.img,b.x+b.w/2-w/2+p.ox,b.y+b.h/2-h/2+p.oy,w,h)}
+      else if(!exp){ctx.fillStyle="rgba(255,255,255,.16)";ctx.fillRect(b.x,b.y,b.w,b.h);
+        if(s.shape!=="full"){ctx.fillStyle="rgba(255,255,255,.92)";ctx.font="300 120px Montserrat";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("+",b.x+b.w/2,b.y+b.h/2)}}
+      ctx.restore();
+      if(!exp&&sel===i){ctx.save();path(ctx,s);ctx.lineWidth=8;ctx.strokeStyle="#e58fa9";ctx.setLineDash([24,16]);ctx.stroke();ctx.restore()}});
+    ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(frente,0,0,W,H);
+    t.texts.forEach((x,i)=>{ctx.font=`${x.weight} ${x.size}px "${x.font}"`;ctx.fillStyle=x.color;ctx.textAlign=x.align;ctx.textBaseline="middle";ctx.fillText(st.tx[i],x.x,x.y)})
+  }
+  function hit(px,py){for(let i=t.slots.length-1;i>=0;i--){const s=t.slots[i];if(s.shape==="full")continue;ctx.save();path(ctx,s);const ok=ctx.isPointInPath(px,py);ctx.restore();if(ok)return i}
+    const f=t.slots.findIndex(s=>s.shape==="full");return f>=0?f:null}
+  function pick(i){sel=i;fi.value="";fi.onchange=()=>{const f=fi.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{st.ph[i]={img:im,z:1,ox:0,oy:0};zm.value=1;selFn(i);draw()};im.src=u};fi.click()}
+  function selFn(i){sel=i;zw.style.display=st.ph[i]?"flex":"none";if(st.ph[i])zm.value=st.ph[i].z;document.querySelectorAll("#sl button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));draw()}
+  document.querySelectorAll("#sl button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st.ph[i]?selFn(i):pick(i)});
+  document.getElementById("tr").onclick=()=>sel!==null&&pick(sel);
+  zm.oninput=()=>{if(sel!==null&&st.ph[sel]){st.ph[sel].z=+zm.value;draw()}};
+  document.querySelectorAll("[data-t]").forEach(e=>e.oninput=()=>{st.tx[+e.dataset.t]=e.value;draw()});
+  const pts=new Map();let drag=null,pinch=null,moved=false;
+  const toC=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,toC(e));moved=false;
+    if(pts.size===1){const [x,y]=toC(e);const i=hit(x,y);drag={i,x,y}}
+    else if(pts.size===2&&sel!==null&&st.ph[sel]){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:st.ph[sel].z}}});
+  cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,toC(e));
+    if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const p=st.ph[sel];p.z=Math.min(4,Math.max(1,pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d));zm.value=p.z;draw();moved=true;return}
+    if(drag&&drag.i!==null&&st.ph[drag.i]){const [x,y]=toC(e);if(Math.abs(x-drag.x)+Math.abs(y-drag.y)>6||moved){moved=true;sel=drag.i;const p=st.ph[drag.i];p.ox+=x-drag.x;p.oy+=y-drag.y;drag.x=x;drag.y=y;draw()}}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size){if(drag&&!moved&&drag.i!==null){st.ph[drag.i]?selFn(drag.i):pick(drag.i)}drag=null}};
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  document.getElementById("dl").onclick=async()=>{const old=sel;sel=null;draw(true);const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.93));sel=old;draw();
+    const file=new File([blob],`story-${t.id}.jpg`,{type:"image/jpeg"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==="AbortError")return}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();toast("Story baixado ✨")};
+  draw()
 }
 function senha(){
   app.innerHTML=crumbs([["Adicionar senha"]])+`<h1>Liberar outro pacote</h1><p class="sub">Cada pacote tem a sua senha, que está na aula do pacote na sua área de membros da Kiwify. Digite aqui para liberar sem perder o que você já tem.</p>
@@ -320,6 +469,10 @@ function route(){
   if(p[0]==="ajuda")return ajuda();
   if(p[0]==="senha")return senha();
   if(p[0]==="x")return extra(p[1],p[2]);
+  if(p[0]==="barbeiro")return barbeiro();
+  if(p[0]==="b")return bsub(p[1],p[2]);
+  if(p[0]==="e")return elementos(p[1],p[2]);
+  if(p[0]==="t")return templates(p[1],p[2]);
   home()
 }
 addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/busca"))view.lim=60;route()});

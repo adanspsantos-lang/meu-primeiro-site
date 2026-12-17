@@ -168,6 +168,11 @@ h1 i,h2 i{font-family:Corm,Georgia,serif;text-transform:none;font-style:italic;f
 .logo{font:400 30px/1 Bebas,Impact,sans-serif;font-style:normal;letter-spacing:.04em}
 .plan h3,.feat b,.stats b,.dc-name,.card p,.step em,.sticky .p b,.price .val{font-family:Bebas,Impact,sans-serif;font-style:normal;letter-spacing:.02em}
 .card p{font-size:28px}.dc-name{font-size:26px}.plan h3{font-size:44px}
+.vd{max-width:340px;margin:34px auto 0;position:relative}
+.vd video{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.28);border:1px solid var(--line)}
+.vd .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 10px 30px rgba(0,0,0,.3);cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--e)}
+.vd .play:hover{transform:scale(1.07)}.vd .play svg{width:34px;height:34px;margin-left:5px;fill:#111}
+.vd.on .play{opacity:0;pointer-events:none}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -211,6 +216,14 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
 </section>
 </main>
 </div>
+
+<section id="video" style="padding:56px 0 40px">
+  <div class="wrap center rv"><span class="lbl">Veja em 24 segundos</span><h2>Como funciona o <i>StoryKit Barbeiro.</i></h2><p class="lead">Aperte o play com o som ligado e veja o corte virar story profissional.</p>
+    <div class="vd" id="vd"><video id="vdv" src="video/barbeiro.mp4" poster="video/barbeiro-capa.jpg" playsinline controls preload="none" aria-label="Vídeo de apresentação do produto"></video>
+      <button class="play" id="vdp" aria-label="Assistir ao vídeo"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></button></div>
+  </div>
+</section>
+<script>(function(){var b=document.getElementById('vdp'),v=document.getElementById('vdv'),w=document.getElementById('vd');b.onclick=function(){v.muted=false;v.play();};v.addEventListener('play',function(){w.classList.add('on')});v.addEventListener('pause',function(){if(v.currentTime===0)w.classList.remove('on')});})();</script>
 
 <section style="padding:40px 0 90px">
   <div class="wrap center rv"><span class="lbl">50 templates prontos</span><h2>Coloca a foto <i>e posta.</i></h2></div>
